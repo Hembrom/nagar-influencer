@@ -194,10 +194,10 @@ export default function InfluencerSetupPage() {
   };
 
   return (
-    <div style={{ background: "#f5f3ff", minHeight: "100vh", padding: "32px 24px" }}>
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+    <div className="influencer-setup-page" style={{ background: "#f5f3ff", minHeight: "100vh", padding: "32px 24px" }}>
+      <div style={{ maxWidth: "1200px", margin: "0 auto", width: "100%" }}>
         {/* HEADER */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "40px" }}>
+        <div className="influencer-setup-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "40px", gap: "16px" }}>
           <div>
             <button
               onClick={() => router.back()}
@@ -238,9 +238,9 @@ export default function InfluencerSetupPage() {
         </div>
 
         {/* MAIN CONTENT */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px" }}>
+        <div className="influencer-setup-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px" }}>
           {/* LEFT COLUMN */}
-          <div style={{ maxWidth: "500px" }}>
+          <div className="influencer-setup-column" style={{ maxWidth: "500px", width: "100%" }}>
             {/* Profile Photo */}
             <div style={{ marginBottom: "32px" }}>
               <label style={{ display: "block", fontSize: "14px", fontWeight: "600", marginBottom: "16px", color: "#1a1a1a" }}>
@@ -521,13 +521,13 @@ export default function InfluencerSetupPage() {
           </div>
 
           {/* RIGHT COLUMN */}
-          <div>
+          <div className="influencer-setup-column" style={{ width: "100%" }}>
             {/* Content Categories */}
             <div style={{ marginBottom: "32px" }}>
               <label style={{ display: "block", fontSize: "14px", fontWeight: "600", marginBottom: "12px", color: "#1a1a1a" }}>
                 Content Categories <span style={{ color: "#ff6b6b" }}>*</span>
               </label>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", marginBottom: "8px" }}>
+              <div className="influencer-category-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", marginBottom: "8px" }}>
                 {CONTENT_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
@@ -735,7 +735,7 @@ export default function InfluencerSetupPage() {
         </div>
 
         {/* FOOTER */}
-        <div style={{ marginTop: "48px", display: "flex", justifyContent: "center" }}>
+        <div className="influencer-setup-footer" style={{ marginTop: "48px", display: "flex", justifyContent: "center" }}>
           <button
             onClick={handleSaveProfile}
             style={{

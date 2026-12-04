@@ -83,6 +83,62 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .influencer-setup-page {
+    padding: 20px 16px 32px !important;
+  }
+
+  .influencer-setup-header {
+    align-items: flex-start !important;
+    margin-bottom: 24px !important;
+  }
+
+  .influencer-setup-header h1 {
+    font-size: 26px !important;
+  }
+
+  .influencer-setup-header > div:last-child {
+    flex-shrink: 0;
+  }
+
+  .influencer-setup-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .influencer-setup-column {
+    max-width: none !important;
+  }
+
+  .influencer-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .influencer-category-grid button {
+    min-width: 0;
+  }
+
+  .influencer-setup-footer {
+    margin-top: 32px !important;
+  }
+
+  .influencer-setup-footer button {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .influencer-setup-header {
+    flex-wrap: wrap;
+  }
+
+  .influencer-setup-header > div:last-child {
+    width: 100%;
+    text-align: left !important;
+  }
+}
+
 .animate-fade-up {
   animation: fade-up 0.45s ease-out both;
 }

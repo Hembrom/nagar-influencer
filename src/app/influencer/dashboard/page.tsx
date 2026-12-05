@@ -42,7 +42,24 @@ export default function InfluencerDashboardPage() {
       }
     } else {
       // Try to get authenticated user from Supabase and load their profile
-      const supabase = createClient();
+      let supabase;
+      try {
+        supabase = createClient();
+      } catch (configError) {
+        console.error("Supabase unavailable:", configError);
+        setUserEmail("Demo mode");
+        try {
+          const savedProfile = localStorage.getItem("influencer_profile");
+          if (savedProfile) {
+            const profileData = JSON.parse(savedProfile);
+            setProfile(profileData);
+            setUserName(profileData.displayName || "Creator");
+          }
+        } catch (profileError) {
+          console.error("Error loading profile from localStorage:", profileError);
+        }
+        return;
+      }
       supabase.auth.getUser().then(async ({ data: { user }, error }) => {
         if (error) {
           console.error("Error getting user from Supabase:", error);
@@ -606,10 +623,10 @@ export default function InfluencerDashboardPage() {
   };
 
   return (
-    <div style={{ background: "#f5f3ff", minHeight: "100vh", padding: "24px" }}>
-      <div style={{ maxWidth: "1400px", margin: "0 auto" }}>
+    <div className="influencer-dashboard-page" style={{ background: "#f5f3ff", minHeight: "100vh", padding: "24px" }}>
+      <div className="influencer-dashboard-shell" style={{ maxWidth: "1400px", margin: "0 auto", width: "100%" }}>
         {/* HEADER */}
-        <div style={{ marginBottom: "32px" }}>
+        <div className="influencer-dashboard-header" style={{ marginBottom: "32px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <h1 style={{ fontSize: "28px", fontWeight: "700", margin: "0", color: "#1a1a1a" }}>
@@ -625,9 +642,9 @@ export default function InfluencerDashboardPage() {
         </div>
 
         {/* MAIN LAYOUT - SIDEBAR + CONTENT */}
-        <div style={{ display: "grid", gridTemplateColumns: "220px 1fr", gap: "32px" }}>
+        <div className="influencer-dashboard-layout" style={{ display: "grid", gridTemplateColumns: "220px 1fr", gap: "32px" }}>
           {/* LEFT SIDEBAR - MENU */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "8px", height: "fit-content" }}>
+          <div className="influencer-dashboard-nav" style={{ display: "flex", flexDirection: "column", gap: "8px", height: "fit-content" }}>
             {MENU_ITEMS.map((item) => (
               <button
                 key={item.id}
@@ -701,7 +718,7 @@ export default function InfluencerDashboardPage() {
           </div>
 
           {/* RIGHT CONTENT AREA */}
-          <div style={{ 
+          <div className="influencer-dashboard-content" style={{
             background: "white", 
             borderRadius: "12px", 
             padding: "32px",

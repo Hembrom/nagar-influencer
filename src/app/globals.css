@@ -139,6 +139,64 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .influencer-dashboard-page {
+    padding: 16px 12px 24px !important;
+  }
+
+  .influencer-dashboard-header {
+    margin-bottom: 16px !important;
+  }
+
+  .influencer-dashboard-header h1 {
+    font-size: 23px !important;
+    line-height: 1.25;
+  }
+
+  .influencer-dashboard-layout {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .influencer-dashboard-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(82px, 1fr)) !important;
+    gap: 8px !important;
+    width: 100%;
+    height: auto !important;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .influencer-dashboard-nav button {
+    min-height: 64px;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center !important;
+    padding: 8px 6px !important;
+  }
+
+  .influencer-dashboard-nav button span:last-child {
+    line-height: 1.15;
+  }
+
+  .influencer-dashboard-nav > div {
+    display: none;
+  }
+
+  .influencer-dashboard-nav button:last-child {
+    min-height: 64px;
+  }
+
+  .influencer-dashboard-content {
+    padding: 16px !important;
+  }
+
+  .influencer-dashboard-content [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 .animate-fade-up {
   animation: fade-up 0.45s ease-out both;
 }

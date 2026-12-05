@@ -2,19 +2,28 @@
 
 export const dynamic = 'force-dynamic';
 
-import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseEnv, getAppUrl } from "@/lib/supabase/env";
 import { isSupabaseAuthReachable } from "@/lib/supabase/health";
 import { Footer } from "@/components/Footer";
 
 export default function InfluencerLoginPage() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#fff" }} />}>
+      <InfluencerLoginContent />
+    </Suspense>
+  );
+}
+
+function InfluencerLoginContent() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [configured, setConfigured] = useState(false);
-  const [demoEmail, setDemoEmail] = useState("");
+  const searchParams = useSearchParams();
+  const signedOutNotice = searchParams.get("signedOut") === "1";
   const env = getSupabaseEnv();
   const supabaseUrl = env?.url;
 
@@ -42,13 +51,10 @@ export default function InfluencerLoginPage() {
         // Demo mode - redirect to dashboard
         sessionStorage.setItem("demo_mode", "true");
         sessionStorage.setItem("influencer_demo_user", JSON.stringify({
-          email: demoEmail || "creator@example.com",
+          email: "creator@example.com",
           role: "influencer",
         }));
-        // Save email for display in dashboard
-        if (demoEmail) {
-          sessionStorage.setItem("influencer_email", demoEmail);
-        }
+        sessionStorage.setItem("influencer_email", "creator@example.com");
         router.push("/influencer/dashboard");
         return;
       }
@@ -60,12 +66,10 @@ export default function InfluencerLoginPage() {
         // Fall back to demo mode
         sessionStorage.setItem("demo_mode", "true");
         sessionStorage.setItem("influencer_demo_user", JSON.stringify({
-          email: demoEmail || "creator@example.com",
+          email: "creator@example.com",
           role: "influencer",
         }));
-        if (demoEmail) {
-          sessionStorage.setItem("influencer_email", demoEmail);
-        }
+        sessionStorage.setItem("influencer_email", "creator@example.com");
         router.push("/influencer/dashboard");
         return;
       }
@@ -97,6 +101,7 @@ export default function InfluencerLoginPage() {
     >
       {/* MAIN CONTENT */}
       <div
+        className="influencer-login-main"
         style={{
           flex: 1,
           display: "flex",
@@ -105,9 +110,9 @@ export default function InfluencerLoginPage() {
           padding: "40px 24px",
         }}
       >
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px", maxWidth: "1000px", width: "100%" }}>
+        <div className="influencer-login-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px", maxWidth: "1000px", width: "100%" }}>
           {/* LEFT - BRANDING */}
-          <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div className="influencer-login-branding" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <h1 style={{ fontSize: "48px", fontWeight: "700", margin: "0 0 16px 0", color: "#1a1a1a" }}>
               Your Story<br />
               Creates<br />
@@ -147,7 +152,7 @@ export default function InfluencerLoginPage() {
           </div>
 
           {/* RIGHT - LOGIN FORM */}
-          <div style={{ 
+          <div className="influencer-login-form" style={{
             background: "white", 
             borderRadius: "12px", 
             padding: "48px", 
@@ -158,6 +163,14 @@ export default function InfluencerLoginPage() {
             <h2 style={{ fontSize: "24px", fontWeight: "700", marginBottom: "8px", color: "#1a1a1a" }}>
               Creator Login
             </h2>
+            {signedOutNotice && (
+              <div
+                role="status"
+                style={{ background: "#f0f9ff", border: "1px solid #bfdbfe", color: "#1e40af", padding: "12px 14px", borderRadius: "8px", fontSize: "13px", marginBottom: "16px" }}
+              >
+                You have signed out. Sign in again below to return to your creator workspace.
+              </div>
+            )}
             <p style={{ fontSize: "14px", color: "#666", marginBottom: "32px", margin: "0 0 32px 0" }}>
               Sign in to access your influencer workspace
             </p>
@@ -173,32 +186,6 @@ export default function InfluencerLoginPage() {
                 marginBottom: "20px",
               }}>
                 {error}
-              </div>
-            )}
-
-            {!configured && (
-              <div style={{
-                background: "#f0f9ff",
-                border: "1px solid #bfdbfe",
-                borderRadius: "8px",
-                padding: "12px 14px",
-                fontSize: "13px",
-                marginBottom: "20px",
-              }}>
-                <input
-                  type="email"
-                  placeholder="Enter your email (e.g., dailygoals@gmail.com)"
-                  value={demoEmail}
-                  onChange={(e) => setDemoEmail(e.target.value)}
-                  style={{
-                    width: "100%",
-                    padding: "10px 12px",
-                    border: "1px solid #bfdbfe",
-                    borderRadius: "6px",
-                    fontSize: "13px",
-                    boxSizing: "border-box",
-                  }}
-                />
               </div>
             )}
 

@@ -84,6 +84,29 @@ body {
 }
 
 @media (max-width: 767px) {
+  .influencer-login-main {
+    align-items: flex-start !important;
+    padding: 28px 16px !important;
+  }
+
+  .influencer-login-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .influencer-login-branding h1 {
+    font-size: 36px !important;
+    line-height: 1.12;
+  }
+
+  .influencer-login-branding > p:last-child {
+    margin-top: 20px !important;
+  }
+
+  .influencer-login-form {
+    padding: 24px !important;
+  }
+
   .influencer-setup-page {
     padding: 20px 16px 32px !important;
   }

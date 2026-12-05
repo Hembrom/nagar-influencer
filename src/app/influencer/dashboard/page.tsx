@@ -14,6 +14,8 @@ export default function InfluencerDashboardPage() {
   const [isDemo, setIsDemo] = useState(false);
   const [activeSection, setActiveSection] = useState<ActiveSection>("home");
   const [userEmail, setUserEmail] = useState<string>("");
+  const [showSignOutConfirmation, setShowSignOutConfirmation] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
     console.log("Dashboard mount - loading profile and auth...");
@@ -120,12 +122,27 @@ export default function InfluencerDashboardPage() {
   }, []);
 
   const handleSignOut = () => {
+    setShowSignOutConfirmation(true);
+  };
+
+  const confirmSignOut = async () => {
+    setSigningOut(true);
+    try {
+      if (!sessionStorage.getItem("demo_mode")) {
+        const supabase = createClient();
+        await supabase.auth.signOut();
+      }
+    } catch (signOutError) {
+      console.error("Error signing out:", signOutError);
+    }
+
     sessionStorage.removeItem("demo_mode");
     sessionStorage.removeItem("influencer_demo_user");
+    sessionStorage.removeItem("influencer_email");
     // Clear cached profile data when logging out
     localStorage.removeItem("influencer_profile");
     localStorage.removeItem("ni_profile");
-    router.push("/influencer/login");
+    router.replace("/influencer/login?signedOut=1");
   };
 
   const MENU_ITEMS: { id: ActiveSection; icon: string; label: string }[] = [
@@ -737,6 +754,60 @@ export default function InfluencerDashboardPage() {
           </div>
         </div>
       </div>
+      {showSignOutConfirmation && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 50,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+            background: "rgba(26, 26, 46, 0.55)",
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sign-out-title"
+            style={{
+              width: "100%",
+              maxWidth: "400px",
+              padding: "24px",
+              borderRadius: "12px",
+              background: "white",
+              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.2)",
+            }}
+          >
+            <h2 id="sign-out-title" style={{ margin: "0", fontSize: "20px", color: "#1a1a1a" }}>
+              Sign out?
+            </h2>
+            <p style={{ margin: "10px 0 24px", color: "#666", fontSize: "14px", lineHeight: 1.5 }}>
+              You can sign back in anytime to continue managing your creator profile.
+            </p>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px" }}>
+              <button
+                type="button"
+                autoFocus
+                disabled={signingOut}
+                onClick={() => setShowSignOutConfirmation(false)}
+                style={{ padding: "10px 16px", border: "1px solid #d1d5db", borderRadius: "8px", background: "white", color: "#374151", fontWeight: 600, cursor: "pointer" }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={confirmSignOut}
+                style={{ padding: "10px 16px", border: "1px solid #b91c1c", borderRadius: "8px", background: "#b91c1c", color: "white", fontWeight: 600, cursor: signingOut ? "wait" : "pointer", opacity: signingOut ? 0.7 : 1 }}
+              >
+                {signingOut ? "Signing out..." : "Sign Out"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

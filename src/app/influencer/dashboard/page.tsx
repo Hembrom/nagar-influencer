@@ -648,6 +648,10 @@ export default function InfluencerDashboardPage() {
             {MENU_ITEMS.map((item) => (
               <button
                 key={item.id}
+                className="influencer-dashboard-nav-item"
+                aria-label={item.label}
+                title={item.label}
+                data-label={item.label}
                 onClick={() => setActiveSection(item.id)}
                 style={{
                   padding: "12px 16px",
@@ -687,6 +691,10 @@ export default function InfluencerDashboardPage() {
 
             {/* SIGN OUT BUTTON */}
             <button
+              className="influencer-dashboard-nav-item"
+              aria-label="Sign Out"
+              title="Sign Out"
+              data-label="Sign Out"
               onClick={handleSignOut}
               style={{
                 padding: "12px 16px",

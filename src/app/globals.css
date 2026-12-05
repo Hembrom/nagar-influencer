@@ -160,32 +160,54 @@ body {
 
   .influencer-dashboard-nav {
     display: grid !important;
-    grid-template-columns: repeat(5, minmax(82px, 1fr)) !important;
-    gap: 8px !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 6px !important;
     width: 100%;
     height: auto !important;
-    overflow-x: auto;
+    overflow: visible;
     padding-bottom: 4px;
   }
 
-  .influencer-dashboard-nav button {
-    min-height: 64px;
+  .influencer-dashboard-nav .influencer-dashboard-nav-item {
+    position: relative;
+    min-width: 0;
+    min-height: 52px;
     justify-content: center;
     flex-direction: column;
     text-align: center !important;
-    padding: 8px 6px !important;
+    padding: 6px 4px !important;
   }
 
-  .influencer-dashboard-nav button span:last-child {
-    line-height: 1.15;
+  .influencer-dashboard-nav .influencer-dashboard-nav-item > span:first-child {
+    font-size: 25px !important;
+    line-height: 1;
+  }
+
+  .influencer-dashboard-nav .influencer-dashboard-nav-item > span:last-child {
+    display: none;
   }
 
   .influencer-dashboard-nav > div {
     display: none;
   }
 
-  .influencer-dashboard-nav button:last-child {
-    min-height: 64px;
+  .influencer-dashboard-nav .influencer-dashboard-nav-item:hover::after,
+  .influencer-dashboard-nav .influencer-dashboard-nav-item:focus-visible::after {
+    content: attr(data-label);
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #1a1a2e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
   }
 
   .influencer-dashboard-content {
